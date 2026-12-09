@@ -155,17 +155,17 @@ public class Api2UrlServiceTest {
         urlMap.put(TEST_ROUTE, new BaseUrlWrapper("", "", ""));
 
         Api2UrlService s1 = new Api2UrlService(urlMap, "", configApi2Url, apikeyServiceUrl, configGatewayUrl);
-        assertEquals("https://api.europeana.eu/record/1/2.json?wskey=test", s1.getRecordApi2Url(TEST_ROUTE, "/1/2", "test"));
+        assertEquals("https://api.europeana.eu/record/1/2.json", s1.getRecordApi2Url(TEST_ROUTE, "/1/2"));
 
         baseUrl = "https://api.europeana.eu";
         urlMap.put(TEST_ROUTE, new BaseUrlWrapper(baseUrl, "", ""));
         Api2UrlService s2 = new Api2UrlService(urlMap, "", configApi2Url, apikeyServiceUrl, configGatewayUrl);
         // In this case https:// is added by UrlBuilder class!
-        assertEquals("https://api.europeana.eu/record/x/y.json?wskey=test", s2.getRecordApi2Url(TEST_ROUTE, "/x/y", "test"));
+        assertEquals("https://api.europeana.eu/record/x/y.json", s2.getRecordApi2Url(TEST_ROUTE, "/x/y"));
 
         baseUrl = "http://localhost:8080";
         urlMap.put(TEST_ROUTE, new BaseUrlWrapper(baseUrl, "", ""));
         Api2UrlService s3 = new Api2UrlService(urlMap, "", configApi2Url, apikeyServiceUrl, configGatewayUrl);
-        assertEquals("http://localhost:8080/record/x/y.json?wskey=test", s3.getRecordApi2Url(TEST_ROUTE, "/x/y", "test"));
+        assertEquals("http://localhost:8080/record/x/y.json", s3.getRecordApi2Url(TEST_ROUTE, "/x/y"));
     }
 }

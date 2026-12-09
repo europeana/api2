@@ -340,11 +340,15 @@ public class BriefView extends IdBeanImpl implements BriefBean {
     }
 
     public String getLink() {
-        return urlService.getRecordApi2Url(requestRoute, getId(), wskey);
+        return urlService.getRecordApi2Url(requestRoute, getId());
     }
 
-    /* January 2018: method potentially deprecated!?
-       GUID is a field that was introduced years ago, but there isn't any documentation on it. It's unclear if it's still used */
+    /**
+     * January 2018: method potentially deprecated!?
+     *        GUID is a field that was introduced years ago, but there isn't any documentation on it. It's unclear if it's still used
+     * December 2026: It is still being used by the portal.
+     * @return
+     */
     public String getGuid() {
         return LinkUtils.addCampaignCodes(urlService.getRecordPortalUrl(requestRoute, getId()), wskey);
     }
