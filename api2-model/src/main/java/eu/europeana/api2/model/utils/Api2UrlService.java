@@ -144,25 +144,22 @@ public class Api2UrlService {
      * Generates an url to retrieve record JSON data from the Record API
      * @param collectionId
      * @param itemId
-     * @param wskey
      * @return url as String
      */
-    public String getRecordApi2Url(String route, String collectionId, String itemId, String wskey) {
-        return getRecordApi2Url(route, "/" + collectionId + "/" +itemId, wskey);
+    public String getRecordApi2Url(String route, String collectionId, String itemId) {
+        return getRecordApi2Url(route, "/" + collectionId + "/" +itemId);
     }
 
 
     /**
      * Generates an url to retrieve record JSON data from the Record API
      * @param europeanaId
-     * @param wskey
      * @return url as String
      */
-    public String getRecordApi2Url(String route, String europeanaId, String wskey) {
+    public String getRecordApi2Url(String route, String europeanaId) {
         UrlBuilder url = new UrlBuilder(getApi2BaseUrl(route))
                 .addPath("record")
-                .addPage(europeanaId + ".json")
-                .addParam("wskey", wskey);
+                .addPage(europeanaId + ".json");
         return url.toString();
     }
 
